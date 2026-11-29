@@ -7,6 +7,7 @@ import com.imaginarynil.broadcast_server.user.UserService;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -19,7 +20,7 @@ public class ChatService {
         String username = chatMessage.getUsername();
         // connect or disconnect message from system, user == null
         Chat chat = Chat.builder().message(chatMessage.getContent()).build();
-        if(username.isEmpty()) {
+        if(username == null || username.isEmpty()) {
             chatRepository.save(chat);
             return;
         }
@@ -29,5 +30,9 @@ public class ChatService {
         }
         chat.setUser(savedUser.get());
         chatRepository.save(chat);
+    }
+
+    public Iterable<Chat> findAll() {
+        return chatRepository.findAll();
     }
 }

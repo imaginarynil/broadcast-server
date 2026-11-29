@@ -7,6 +7,7 @@ import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.messaging.handler.annotation.SendTo;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -18,6 +19,7 @@ import java.time.format.DateTimeFormatter;
 @AllArgsConstructor
 public class ChatController {
     ChatService chatService;
+    ChatMapper chatMapper;
 
     public String getCurrentTime() {
         LocalDateTime localDateTime = LocalDateTime.now();
@@ -49,5 +51,10 @@ public class ChatController {
     public ResponseEntity<Void> testSaveChat(@RequestBody ChatMessage chatMessage) {
         chatService.saveChat(chatMessage);
         return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/chat")
+    public ResponseEntity<Iterable<ChatResponse>> testFindAll() {
+        return ResponseEntity.ok().body(chatMapper.toDtos(chatService.findAll()));
     }
 }
