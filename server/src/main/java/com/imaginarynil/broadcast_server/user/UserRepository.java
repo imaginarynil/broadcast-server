@@ -8,6 +8,6 @@ import java.util.Optional;
 
 @Repository
 public interface UserRepository extends CrudRepository<User, Long> {
-    @Query(value = "SELECT * FROM user WHERE username = :username",nativeQuery = true)
-    public Optional<User> findByUsername(String username);
+    @Query(value = "SELECT * FROM user WHERE username = :username", nativeQuery = true)
+    Optional<User> findByUsername(String username);
 }

@@ -13,11 +13,11 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class User {
+    @Column(updatable = false)
+    @CreationTimestamp
+    LocalDateTime createdAt;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String username;
-    @Column(updatable = false)
-    @CreationTimestamp
-    LocalDateTime createdAt;
 }

@@ -8,6 +8,6 @@ import lombok.Data;
 public class ChatMessage {
     private String username;
     private String content;
-    private MessageType messageType;
+    private String type;
     private String createdAt;
 }

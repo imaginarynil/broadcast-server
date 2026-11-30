@@ -11,10 +11,11 @@ import org.springframework.web.bind.annotation.*;
 @AllArgsConstructor
 public class UserController {
     UserService userService;
+    UserMapper userMapper;
 
     @PostMapping
-    public ResponseEntity<User> createUser(@RequestBody User user) {
-        User savedUser = userService.createUser(user);
-        return ResponseEntity.status(HttpStatus.OK).body(savedUser);
+    public ResponseEntity<UserResponse> createUser(@RequestBody User user) {
+        UserResponse response = userMapper.toDto(userService.createUser(user));
+        return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 }

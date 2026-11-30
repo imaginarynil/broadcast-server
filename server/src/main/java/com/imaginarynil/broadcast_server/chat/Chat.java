@@ -18,12 +18,13 @@ import java.time.LocalDateTime;
 public class Chat {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
-    String message;
+    private Long id;
+    private String message;
     @Column(updatable = false)
     @CreationTimestamp
-    LocalDateTime createdAt;
+    private LocalDateTime createdAt;
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = true)
-    User user;
+    private User user;
+    private String type;
 }

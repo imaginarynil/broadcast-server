@@ -12,7 +12,7 @@ public class UserService {
 
     public User createUser(User user) {
         Optional<User> savedUser = userRepository.findByUsername(user.getUsername());
-        if(savedUser.isPresent()) {
+        if (savedUser.isPresent()) {
             throw new UserExistsException(UserExistsException.getErrorMessageWithUsername(user.getUsername()));
         }
         return userRepository.save(user);

@@ -21,9 +21,9 @@ public class ChatController {
     ChatService chatService;
     ChatMapper chatMapper;
 
-    public String getCurrentTime() {
+    public String getCurrentDateTime() {
         LocalDateTime localDateTime = LocalDateTime.now();
-        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm");
+        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd-MM-yyyy hh:mm");
         return localDateTime.format(dateTimeFormatter);
     }
 
@@ -31,20 +31,26 @@ public class ChatController {
     @SendTo("/topic/public")
     public ChatMessage connectUser(@Payload ChatMessage chatMessage) throws Exception {
         String content = chatMessage.getUsername() + " joined the chat";
-        return new ChatMessage(chatMessage.getUsername(), content, MessageType.CONNECTED, getCurrentTime());
+        ChatMessage response = new ChatMessage(null, content, MessageType.CONNECTED.getValue(), getCurrentDateTime());
+        chatService.saveChat(response);
+        return response;
     }
 
     @MessageMapping("/chat.sendMessage")
     @SendTo("/topic/public")
     public ChatMessage sendMessage(@Payload ChatMessage chatMessage) throws Exception {
-        return new ChatMessage(chatMessage.getUsername(), chatMessage.getContent(), MessageType.CHATTING, getCurrentTime());
+        ChatMessage response = new ChatMessage(chatMessage.getUsername(), chatMessage.getContent(), MessageType.CHATTING.getValue(), getCurrentDateTime());
+        chatService.saveChat(response);
+        return response;
     }
 
     @MessageMapping("/chat.disconnectUser")
     @SendTo("/topic/public")
     public ChatMessage disconnectUser(@Payload ChatMessage chatMessage) throws Exception {
         String content = chatMessage.getUsername() + " left the chat";
-        return new ChatMessage(chatMessage.getUsername(), content, MessageType.DISCONNECTED, getCurrentTime());
+        ChatMessage response = new ChatMessage(null, content, MessageType.DISCONNECTED.getValue(), getCurrentDateTime());
+        chatService.saveChat(response);
+        return response;
     }
 
     @PostMapping("/chat")
@@ -54,7 +60,7 @@ public class ChatController {
     }
 
     @GetMapping("/chat")
-    public ResponseEntity<Iterable<ChatResponse>> testFindAll() {
-        return ResponseEntity.ok().body(chatMapper.toDtos(chatService.findAll()));
+    public ResponseEntity<Iterable<ChatResponse>> findAllChats() {
+        return ResponseEntity.ok().body(chatMapper.toDtos(chatService.findAllChats()));
     }
 }
