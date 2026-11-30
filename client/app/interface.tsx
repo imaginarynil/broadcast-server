@@ -1,6 +1,6 @@
 export interface ChatMessage {
   username: string;
   content: string;
-  messageType: string;
+  type: string;
   createdAt: string;
 }

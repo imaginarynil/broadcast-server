@@ -6,15 +6,17 @@ import { SubmitEvent, useEffect, useState } from "react";
 import ChatForm from "./ChatForm";
 import { ChatMessage } from "./interface";
 import SignInForm from "./SignInForm";
+import axios from "axios";
 
 const { Text } = Typography;
 
-const BROKER_URL = "ws://localhost:8080/chat";
+const BROKER_URL = "ws://localhost:8080/chat.ws";
+const API_URL = "http://localhost:8080";
 
 const MESSAGE_TYPE = Object.freeze({
-  CONNECTED: "CONNECTED",
-  CHATTING: "CHATTING",
-  DISCONNECTED: "DISCONNECTED",
+  CONNECTED: "connected",
+  CHATTING: "chatting",
+  DISCONNECTED: "disconnected",
 });
 
 const stompClient = new Client({
@@ -48,11 +50,12 @@ export default function Home() {
   };
 
   const handleSignIn = (values: any) => {
-    setUsername(values["username"]);
+    const submittedUsername = values["username"].toLowerCase();
+    setUsername(submittedUsername);
     stompClient.publish({
       destination: "/app/chat.connectUser",
       body: JSON.stringify({
-        username: values["username"],
+        username: submittedUsername,
         type: MESSAGE_TYPE.CONNECTED,
       }),
     });
@@ -89,6 +92,10 @@ export default function Home() {
       });
       setActive(true);
     };
+    axios
+      .get(`${API_URL}/chat`)
+      .then((res) => setMessages(res.data))
+      .catch((err) => console.error(err));
   }, []);
 
   // need to update the "username" in the handler on username update, else before unload, the username is empty
@@ -116,7 +123,7 @@ export default function Home() {
       {/* Chat Area */}
       <Space orientation="vertical">
         {messages.map((message, i) => {
-          if (message.messageType === MESSAGE_TYPE.CHATTING) {
+          if (message.type === MESSAGE_TYPE.CHATTING) {
             return (
               <Flex key={i} orientation="vertical">
                 <Text>{message.username}</Text>
