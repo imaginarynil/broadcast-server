@@ -13,6 +13,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Controller
 @CrossOrigin
@@ -60,7 +63,10 @@ public class ChatController {
     }
 
     @GetMapping("/chat")
-    public ResponseEntity<Iterable<ChatResponse>> findAllChats() {
-        return ResponseEntity.ok().body(chatMapper.toDtos(chatService.findAllChats()));
+    public ResponseEntity<List<ChatResponse>> findAllChats() {
+//        Iterable<ChatResponse> response = chatMapper.toDtos(chatService.findAllChats());
+        ArrayList<Chat> chats = new ArrayList<>();
+        chatService.findAllChats().forEach(chats::add);
+        return ResponseEntity.ok().body(chats.stream().map(chatMapper::toDto).collect(Collectors.toList()));
     }
 }
