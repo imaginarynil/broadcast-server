@@ -1,30 +1,31 @@
 import { Button, Input, Space } from "antd";
-import { useState } from "react";
+import { FormEvent, SubmitEvent, useState } from "react";
 
 interface Props {
   handleSendMessage: (message: string) => void;
 }
 
 function ChatForm({ handleSendMessage }: Props) {
-  const [message, setMessage] = useState("");
+  const handleSubmit = (formData: FormData) => {
+    const message = formData.get("message");
+    if (message) {
+      handleSendMessage(String(message));
+    }
+  };
 
   return (
-    <Space>
-      <Input
-        style={{ maxWidth: "200px", width: "100%" }}
-        value={message}
-        onChange={(e) => setMessage(e.target.value)}
-        placeholder="Type your message here..."
-      />
-      <Button
-        type="primary"
-        onClick={() => {
-          handleSendMessage(message);
-        }}
-      >
-        Send
-      </Button>
-    </Space>
+    <form action={handleSubmit}>
+      <Space>
+        <Input
+          style={{ maxWidth: "200px", width: "100%" }}
+          name="message"
+          placeholder="Type your message here..."
+        />
+        <Button type="primary" htmlType="submit">
+          Send
+        </Button>
+      </Space>
+    </form>
   );
 }
 
