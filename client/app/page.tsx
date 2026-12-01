@@ -7,17 +7,11 @@ import ChatForm from "./ChatForm";
 import { ChatMessage } from "./interface";
 import SignInForm from "./SignInForm";
 import axios from "axios";
-
-const { Text } = Typography;
+import ChatArea from "./ChatArea";
+import { MESSAGE_TYPE } from "./enum";
 
 const BROKER_URL = "ws://localhost:8080/chat.ws";
 const API_URL = "http://localhost:8080";
-
-const MESSAGE_TYPE = Object.freeze({
-  CONNECTED: "connected",
-  CHATTING: "chatting",
-  DISCONNECTED: "disconnected",
-});
 
 const stompClient = new Client({
   brokerURL: BROKER_URL,
@@ -119,21 +113,12 @@ export default function Home() {
 
       <SignInForm active={active} handleSignIn={handleSignIn} />
 
-      <ChatForm handleSendMessage={handleSendMessage} />
-      {/* Chat Area */}
-      <Space orientation="vertical">
-        {messages.map((message, i) => {
-          if (message.type === MESSAGE_TYPE.CHATTING) {
-            return (
-              <Flex key={i} orientation="vertical">
-                <Text>{message.username}</Text>
-                <Text>{message.content}</Text>
-              </Flex>
-            );
-          } else {
-            return <Text key={i}>{message.content}</Text>;
-          }
-        })}
+      <Space
+        orientation="vertical"
+        style={{ width: "300px", border: "1px solid black" }}
+      >
+        <ChatArea messages={messages} />
+        <ChatForm handleSendMessage={handleSendMessage} />
       </Space>
     </Space>
   );

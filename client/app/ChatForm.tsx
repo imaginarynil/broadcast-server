@@ -15,16 +15,12 @@ function ChatForm({ handleSendMessage }: Props) {
 
   return (
     <form action={handleSubmit}>
-      <Space>
-        <Input
-          style={{ maxWidth: "200px", width: "100%" }}
-          name="message"
-          placeholder="Type your message here..."
-        />
+      <Space.Compact style={{ width: "100%" }}>
+        <Input name="message" placeholder="Type your message here..." />
         <Button type="primary" htmlType="submit">
           Send
         </Button>
-      </Space>
+      </Space.Compact>
     </form>
   );
 }
